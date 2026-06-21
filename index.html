@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPlan - Smart Nutrition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h1>FitPlan Pro</h1>
+            <p>Dynamic Body Analysis and Nutritional Planning</p>
+        </header>
+
+        <main class="main-content">
+            
+            <section id="vista-formulario" class="vista activa">
+                <div class="card form-section">
+                    <h2>Profile Biometric Data</h2>
+                    
+                    <div class="form-group full-width" style="margin-bottom: 1.5rem;">
+                        <label for="nombre">User / Patient Name</label>
+                        <input type="text" id="nombre" placeholder="E.g. Gabriela" required>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="sexo">Biological Sex</label>
+                            <select id="sexo">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="peso">Current Weight (kg)</label>
+                            <input type="number" id="peso" placeholder="E.g. 65" required min="30" max="300">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="altura">Height (cm)</label>
+                            <input type="number" id="altura" placeholder="E.g. 165" required min="100" max="250">
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Dietary Preference</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="alimentacion" value="omnivore" checked> Omnivore
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="alimentacion" value="vegetarian"> Vegetarian
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="alimentacion" value="vegan"> Vegan
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="btn-group mt-1">
+                        <button id="btn-calcular" class="btn-primary" onclick="analizarDiagnostico()">Calculate & Save</button>
+                        <button class="btn-secondary" onclick="abrirHistorial()">View History</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="vista-diagnostico" class="vista">
+                <div class="card result-main">
+                    <h3>Diagnosis for <span id="nombre-display" style="color: var(--accent);"></span></h3>
+                    <div class="imc-badge" id="imc-val">0.0</div>
+                    <p class="imc-status" id="imc-status">-</p>
+                    <p id="diagnostico-texto" style="margin-top: 1rem; font-size: 1.1rem; color: #4b5563;"></p>
+                </div>
+
+                <div class="card action-card">
+                    <h3 id="propuesta-titulo">Recommended Plan</h3>
+                    <p id="propuesta-texto" style="margin-bottom: 1.5rem;"></p>
+                    
+                    <div class="btn-group">
+                        <button class="btn-secondary" onclick="cambiarVista('vista-formulario')">Go Back</button>
+                        <button class="btn-primary" onclick="generarDietaDetallada()">View Detailed Diet</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="vista-dieta" class="vista">
+                <div class="card diet-header">
+                    <h2>Structured Nutritional Plan</h2>
+                    <div class="calorias-box">
+                        <span id="calorias-target" class="calorias-numero">2200</span>
+                        <span class="calorias-texto">Kcal / day</span>
+                    </div>
+                    <p id="macros-resumen" class="macros-resumen"></p>
+                </div>
+
+                <div id="contenedor-comidas" class="contenedor-comidas">
+                    </div>
+
+                <div class="card feedback-section" style="margin-top: 2rem;">
+                    <h3>What did you think of this plan?</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">Rate our tool and leave your feedback.</p>
+                    
+                    <div class="star-rating" id="estrellas-container">
+                        <span class="star" onclick="setRating(1)">★</span>
+                        <span class="star" onclick="setRating(2)">★</span>
+                        <span class="star" onclick="setRating(3)">★</span>
+                        <span class="star" onclick="setRating(4)">★</span>
+                        <span class="star" onclick="setRating(5)">★</span>
+                    </div>
+
+                    <textarea id="texto-comentario" placeholder="Write your experience here..." rows="3"></textarea>
+                    <button class="btn-primary mt-1" onclick="guardarComentario()">Post Comment</button>
+
+                    <div class="foro-comentarios">
+                        <h4>Community Comments</h4>
+                        <div id="lista-comentarios"></div>
+                    </div>
+                </div>
+
+                <div class="btn-group mt-2">
+                    <button class="btn-secondary" onclick="cambiarVista('vista-diagnostico')">Review Diagnosis</button>
+                    <button class="btn-outline" onclick="cambiarVista('vista-formulario')">New Patient</button>
+                </div>
+            </section>
+
+            <section id="vista-historial" class="vista">
+                <div class="card">
+                    <h2>Profile History</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">Search by name to retrieve the BMI and diagnosis of a previous user.</p>
+                    
+                    <input type="text" id="buscador-historial" class="search-input" placeholder="E.g. Search 'Gabriela'" onkeyup="filtrarHistorial()">
+                    
+                    <div id="contenedor-historial" style="margin-top: 1.5rem;">
+                        </div>
+
+                    <button class="btn-secondary mt-2" onclick="cambiarVista('vista-formulario')">Back to Home</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
